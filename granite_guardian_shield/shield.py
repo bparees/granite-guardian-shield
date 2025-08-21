@@ -3,7 +3,8 @@ from typing import Any
 
 from llama_stack.apis.inference import (CompletionMessage, Message,
                                         ToolResponseMessage, UserMessage)
-from llama_stack.apis.safety import (RunShieldResponse, Safety,
+from llama_stack.apis.safety import (ModerationObject, ModerationObjectResults,
+                                     RunShieldResponse, Safety,
                                      SafetyViolation, ViolationLevel)
 from llama_stack.apis.shields import Shield
 from llama_stack.log import get_logger
@@ -95,3 +96,40 @@ class GraniteGuardianShield(Safety, ShieldsProtocolPrivate):
             )
 
         return RunShieldResponse()
+
+    async def run_moderation(self, input: str | list[str], model: str) -> ModerationObject:
+        """
+        Stub implementation for run_moderation method.
+        
+        This method is required by the Safety API but not yet implemented.
+        Currently returns a default ModerationObject indicating no violations.
+        
+        Args:
+            input: The text or list of texts to moderate
+            model: The model to use for moderation
+            
+        Returns:
+            ModerationObject: A moderation result object
+        """
+        # Convert input to list if it's a single string
+        inputs = [input] if isinstance(input, str) else input
+        
+        # Create moderation results for each input
+        results = []
+        for i, text in enumerate(inputs):
+            result = ModerationObjectResults(
+                flagged=False,  # Default to not flagged
+                categories=None,  # No specific categories detected
+                category_applied_input_types=None,  # No input types specified
+                category_scores=None,  # No category scores available
+                user_message=text,  # Include the original message
+                metadata={"stub_implementation": True}  # Mark as stub
+            )
+            results.append(result)
+        
+        # Return a ModerationObject with the results
+        return ModerationObject(
+            id=f"mod-{hash(str(input))}-{model}",  # Generate a simple ID
+            model=model,
+            results=results
+        )
