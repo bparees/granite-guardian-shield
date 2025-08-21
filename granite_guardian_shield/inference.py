@@ -66,6 +66,7 @@ class GraniteGuardianVLLMInference(Inference):
         if risk.definition:
             guardian_config[RISK_DEFINITION] = risk.definition
 
+        logger.debug(f"starting risk assessment for messages: {messages}, risk: {risk}")
         openai_messages = self._convert_messages(messages)
         response: ChatCompletion = await self.openai_client.chat.completions.create(
             model=self.model,
@@ -78,5 +79,5 @@ class GraniteGuardianVLLMInference(Inference):
             extra_body={"chat_template_kwargs": {"guardian_config": guardian_config}},
         )
 
-        logger.debug(response)
+        logger.debug(f"risk assessment for messages: {messages}, risk: {risk}, result is: {response}")
         return parse_output(response, risk)

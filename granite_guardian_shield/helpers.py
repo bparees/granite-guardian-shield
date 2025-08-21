@@ -98,7 +98,7 @@ def parse_output(response: ChatCompletion, risk: Risk) -> RiskProbability:
     # If user configured a violation threshold, modify is_risky
     if risk.violation_threshold and p_risky:
         is_risky = (p_risky >= risk.violation_threshold)
-
+    print("parse_output::is_risky::", is_risky, "p_safe::", p_safe, "p_risky::", p_risky)
     return RiskProbability(
         is_risky=is_risky,
         safe_confidence=p_safe,

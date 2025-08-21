@@ -62,7 +62,7 @@ class GraniteGuardianShield(Safety, ShieldsProtocolPrivate):
         """
         # Peek at the last message
         msg = messages[-1]
-
+        print("run_shield::msg::", msg)
         if isinstance(msg, UserMessage):
             # Handle with input safety guardrails
             logger.debug(f"----------------------{msg}")

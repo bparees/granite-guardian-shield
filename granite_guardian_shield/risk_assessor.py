@@ -65,5 +65,5 @@ class SimpleRiskAssessor(RiskAssessor):
     async def run(self, messages: list[Message]) -> RiskProbability:
         # Peek at the last message
         msg = messages[-1]
-
+        print("simple risk assessor::msg::", msg)
         return await self.ggi.run(self.risk, [msg])
